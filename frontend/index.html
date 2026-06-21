@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ФудПоиск — Поиск поставщиков продуктов питания</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="15" fill="#52B788" stroke="#2D6A4F" stroke-width="2"/>
+          <path d="M10 22 Q16 8 22 22" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <circle cx="16" cy="11" r="2.5" fill="white"/>
+        </svg>
+        <span class="logo-text">ФудПоиск</span>
+      </div>
+      <p class="header-tagline">Умный поиск поставщиков продуктов питания</p>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <h1 class="hero-title">Найдите надёжного поставщика</h1>
+        <p class="hero-subtitle">
+          Введите название товара или ингредиента — ИИ подберёт подходящих поставщиков с контактами и условиями работы
+        </p>
+
+        <form class="search-form" id="searchForm">
+          <div class="main-search-row">
+            <div class="search-input-wrap">
+              <svg class="search-icon" viewBox="0 0 20 20" fill="none">
+                <circle cx="9" cy="9" r="6" stroke="#9CA3AF" stroke-width="1.8"/>
+                <path d="m14 14 3 3" stroke="#9CA3AF" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <input
+                type="text"
+                id="queryInput"
+                class="query-input"
+                placeholder="Мука пшеничная, говядина, оливковое масло, упаковка..."
+                autocomplete="off"
+                required
+              />
+            </div>
+            <button type="submit" class="search-btn" id="searchBtn">
+              Найти поставщиков
+            </button>
+          </div>
+
+          <div class="filters-row">
+            <div class="filter-field">
+              <label for="regionInput" class="filter-label">Регион / город</label>
+              <input
+                type="text"
+                id="regionInput"
+                class="filter-input"
+                placeholder="Москва, Краснодар..."
+              />
+            </div>
+            <div class="filter-field">
+              <label for="categorySelect" class="filter-label">Категория</label>
+              <select id="categorySelect" class="filter-select">
+                <option value="">Все категории</option>
+                <option value="Мясо и птица">Мясо и птица</option>
+                <option value="Рыба и морепродукты">Рыба и морепродукты</option>
+                <option value="Молочная продукция">Молочная продукция</option>
+                <option value="Овощи и фрукты">Овощи и фрукты</option>
+                <option value="Бакалея и крупы">Бакалея и крупы</option>
+                <option value="Напитки">Напитки</option>
+                <option value="Кондитерские изделия">Кондитерские изделия</option>
+                <option value="Масла и соусы">Масла и соусы</option>
+                <option value="Замороженные продукты">Замороженные продукты</option>
+                <option value="Упаковка">Упаковка</option>
+              </select>
+            </div>
+          </div>
+        </form>
+
+        <div class="example-queries">
+          <span class="examples-label">Попробуйте:</span>
+          <button class="example-tag" data-query="мука пшеничная высший сорт" data-region="Москва">мука пшеничная</button>
+          <button class="example-tag" data-query="охлаждённая говядина" data-region="Санкт-Петербург">говядина</button>
+          <button class="example-tag" data-query="лосось свежий" data-region="">лосось</button>
+          <button class="example-tag" data-query="оливковое масло extra virgin" data-region="">оливковое масло</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="loading-overlay" id="loadingOverlay" hidden>
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p class="loading-text">ИИ подбирает поставщиков...</p>
+      <p class="loading-sub">Анализируем рынок, собираем условия и контакты</p>
+    </div>
+  </div>
+
+  <section class="results-section" id="resultsSection" hidden>
+    <div class="container">
+      <div class="results-bar">
+        <p class="results-info" id="resultsInfo"></p>
+        <div class="sort-wrap">
+          <label for="sortSelect" class="sort-label">Сортировка:</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="recommendation">По рейтингу рекомендации</option>
+            <option value="rating">По оценке</option>
+            <option value="name">По названию</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="suppliers-grid" id="suppliersGrid"></div>
+
+      <div class="ai-note">
+        <svg viewBox="0 0 20 20" fill="none" width="16" height="16">
+          <circle cx="10" cy="10" r="8" stroke="#6B7280" stroke-width="1.5"/>
+          <path d="M10 9v5M10 7h.01" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Информация сгенерирована ИИ на основе открытых данных. Перед заказом рекомендуем проверить контакты и условия напрямую у поставщика.
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="errorToast" role="alert" hidden></div>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
